@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@theme {
+  /* Bold Gen-Z Campus Food-Tech Palette */
+  --color-plum-deep: #140e20;
+  --color-plum: #1c142b;
+  --color-plum-mid: #281a42;
+  --color-navy: #1c142b;
+  --color-navy-deep: #140e20;
+  --color-navy-soft: #291f3d;
+  --color-navy-muted: #4b3f63;
+
+  --color-orange: #fc8019;
+  --color-orange-hot: #ff6b00;
+  --color-orange-hover: #e56500;
+  --color-orange-soft: #ffede0;
+
+  --color-cream: #fff3e4;
+  --color-cream-light: #fffaf3;
+  --color-cream-warm: #ffe8cd;
+
+  --color-lime: #d5fa42;
+  --color-lime-bright: #ddff4d;
+  --color-lime-soft: #f0fdc0;
+
+  --color-purple: #7048ff;
+  --color-purple-electric: #7e57ff;
+  --color-purple-hover: #5c34eb;
+  --color-purple-soft: #eee9ff;
+
+  /* Expressive Typography */
+  --font-display: "Bricolage Grotesque", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  /* Dramatic Elevation */
+  --shadow-poster: 0 30px 80px -24px rgba(10, 6, 20, 0.55);
+  --shadow-sticker: 0 12px 28px -10px rgba(10, 6, 20, 0.45);
+  --shadow-card: 0 28px 70px -24px rgba(28, 20, 43, 0.24), 0 0 0 1px rgba(28, 20, 43, 0.05);
+  --shadow-card-hover: 0 26px 56px -22px rgba(28, 20, 43, 0.28);
+  --shadow-soft: 0 14px 32px -16px rgba(28, 20, 43, 0.16);
+  --shadow-glow-orange: 0 18px 44px -12px rgba(252, 128, 25, 0.58);
+  --shadow-glow-lime: 0 16px 38px -14px rgba(213, 250, 66, 0.52);
+  --shadow-glow-purple: 0 18px 46px -14px rgba(112, 72, 255, 0.52);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 38%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 38%, transparent 100%);
+}
+
+.cream-dots {
+  background-image: radial-gradient(rgba(28, 20, 43, 0.1) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+.noise-sheen {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Keyframes */
+@keyframes sc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sc-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sc-float-y {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(var(--float-rot, 0deg));
+  }
+}
+
+@keyframes sc-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translateY(7px) rotate(var(--float-rot, 0deg));
+  }
+}
+
+@keyframes sc-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sc-join-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  12%,
+  86% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+@keyframes sc-highlight-ring {
+  0% {
+    box-shadow:
+      0 32px 80px -24px rgba(10, 6, 20, 0.52),
+      0 0 0 0 rgba(213, 250, 66, 0.85);
+  }
+  45% {
+    box-shadow:
+      0 34px 86px -22px rgba(10, 6, 20, 0.62),
+      0 0 0 7px rgba(213, 250, 66, 0.5);
+  }
+  100% {
+    box-shadow:
+      0 32px 80px -24px rgba(10, 6, 20, 0.52),
+      0 0 0 0 rgba(213, 250, 66, 0);
+  }
+}
+
+.animate-hero-in {
+  animation: sc-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-delay-1 {
+  animation: sc-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+.animate-hero-delay-2 {
+  animation: sc-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+.animate-hero-delay-3 {
+  animation: sc-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 230ms both;
+}
+
+.animate-panel-in {
+  animation: sc-panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float {
+  animation: sc-float-y 4.6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: sc-float-slow 5.8s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: sc-marquee 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-join-pop {
+  animation: sc-join-pop 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-highlight-ring {
+  animation: sc-highlight-ring 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tactile sticker shadow edge */
+.sticker-pop {
+  box-shadow: 0 6px 0 rgba(20, 14, 32, 0.92), 0 18px 34px -16px rgba(10, 6, 20, 0.55);
+}
+
+.sticker-pop-light {
+  box-shadow: 0 5px 0 rgba(213, 250, 66, 0.95), 0 18px 36px -16px rgba(10, 6, 20, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-in,
+  .animate-hero-delay-1,
+  .animate-hero-delay-2,
+  .animate-hero-delay-3,
+  .animate-panel-in,
+  .animate-float,
+  .animate-float-slow,
+  .animate-marquee,
+  .animate-join-pop,
+  .animate-highlight-ring {
+    animation: none;
+  }
+
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
